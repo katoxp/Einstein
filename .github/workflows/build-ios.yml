@@ -21,13 +21,17 @@ jobs:
             -configuration Release \
             -sdk iphoneos \
             -archivePath "$PWD/build/Einstein.xcarchive" \
+            SKIP_INSTALL=NO \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO
 
       - name: Package into IPA
         run: |
-          APP_PATH=$(find "$PWD/build/Einstein.xcarchive" -name "*.app" -type d | head -n 1)
+          APP_PATH=$(find "$PWD/build/Einstein.xcarchive" -name "iOSEinstein.app" -type d | head -n 1)
+          if [ -z "$APP_PATH" ]; then
+            APP_PATH=$(find "$HOME/Library/Developer/Xcode/DerivedData" -path "*/Release-iphoneos/iOSEinstein.app" -type d | head -n 1)
+          fi
           echo "Found app: $APP_PATH"
           test -n "$APP_PATH"
           mkdir -p "$PWD/build/ipa_work/Payload"
