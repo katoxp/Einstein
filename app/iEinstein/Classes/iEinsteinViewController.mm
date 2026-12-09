@@ -331,18 +331,16 @@ iEinsteinViewController ()
 
 	if (resolutionSetting == kScreenResolutionFitToScreen)
 	{
-		// Fit to Screen: as large as the device screen, drawable at minimum 2x scale
-		//CGRect screenBounds = [[UIScreen mainScreen] bounds];
-		//newtonScreenWidth = (int) screenBounds.size.width / 2;
-		//newtonScreenHeight = (int) screenBounds.size.height / 2;
-		// 実験用: 320x640（1:2）でテスト
+		// Fit to Screen - 実験用: 320x640（1:2）でテスト
 		newtonScreenWidth = 320;
 		newtonScreenHeight = 640;
+		printf("Fit to Screen selected: requesting %dx%d\n", newtonScreenWidth, newtonScreenHeight);
 	} else
 	{
 		// MP 2x00 (320x480)
 		newtonScreenWidth = 320;
 		newtonScreenHeight = 480;
+		printf("MP 2x00 selected: requesting %dx%d\n", newtonScreenWidth, newtonScreenHeight);
 	}
 
 #ifdef USE_STORYBOARDS
