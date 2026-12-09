@@ -144,21 +144,29 @@
 			CGRect screenBounds = [self bounds];
 			CGRect r = [self frame];
 
-			// Render at the largest integer scale (3x, 2x, 1x) that fits
+			// 物理ピクセル換算（1pt = scaleFactor px）で、収まる最大の整数倍率（最大4倍 = 1280x1920）を選ぶ
+			CGFloat scaleFactor = self.contentScaleFactor > 0 ? self.contentScaleFactor : [[UIScreen mainScreen] scale];
+			CGFloat maxPixelW = screenBounds.size.width * scaleFactor;
+			CGFloat maxPixelH = screenBounds.size.height * scaleFactor;
+
 			int scale = 1;
-			for (int s = 3; s >= 2; s--) {
-				if (screenBounds.size.width >= newtonScreenWidth * s
-					&& screenBounds.size.height >= newtonScreenHeight * s) {
+			for (int s = 4; s >= 2; s--) {
+				if (maxPixelW >= newtonScreenWidth * s
+					&& maxPixelH >= newtonScreenHeight * s) {
 					scale = s;
 					break;
 				}
 			}
-			r.size.width = MIN(r.size.width, newtonScreenWidth * scale);
-			r.size.height = MIN(r.size.height, newtonScreenHeight * scale);
+
+			CGFloat targetPtW = (newtonScreenWidth * scale) / scaleFactor;
+			CGFloat targetPtH = (newtonScreenHeight * scale) / scaleFactor;
+
+			r.size.width = MIN(r.size.width, targetPtW);
+			r.size.height = MIN(r.size.height, targetPtH);
 
 			// Center image on screen
-			r.origin.x += (screenBounds.size.width - r.size.width) / 2;
-			r.origin.y += (screenBounds.size.height - r.size.height) / 2;
+			r.origin.x += (screenBounds.size.width - r.size.width) / 2.0;
+			r.origin.y += (screenBounds.size.height - r.size.height) / 2.0;
 
 			screenImageRect = r;
 			screenImageRect.origin.x = floor(screenImageRect.origin.x);
