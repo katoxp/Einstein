@@ -144,29 +144,44 @@
 			CGRect screenBounds = [self bounds];
 			CGRect r = [self frame];
 
-			// 物理ピクセル換算（1pt = scaleFactor px）で、収まる最大の整数倍率（最大4倍 = 1280x1920）を選ぶ
 			CGFloat scaleFactor = self.contentScaleFactor > 0 ? self.contentScaleFactor : [[UIScreen mainScreen] scale];
-			CGFloat maxPixelW = screenBounds.size.width * scaleFactor;
-			CGFloat maxPixelH = screenBounds.size.height * scaleFactor;
 
-			int scale = 1;
-			for (int s = 4; s >= 2; s--) {
-				if (maxPixelW >= newtonScreenWidth * s
-					&& maxPixelH >= newtonScreenHeight * s) {
-					scale = s;
-					break;
-				}
+			if (newtonScreenWidth == 1280 && newtonScreenHeight == 2560)
+			{
+				// 1:2 テスト用（1280x2560 px を論理ポイントへ換算し、上下左右に余白を残して中央配置）
+				CGFloat targetPtW = newtonScreenWidth / scaleFactor;
+				CGFloat targetPtH = newtonScreenHeight / scaleFactor;
+
+				r.size.width = targetPtW;
+				r.size.height = targetPtH;
+				r.origin.x = (screenBounds.size.width - r.size.width) / 2.0;
+				r.origin.y = (screenBounds.size.height - r.size.height) / 2.0;
 			}
+			else
+			{
+				// 物理ピクセル換算（1pt = scaleFactor px）で、収まる最大の整数倍率（最大4倍 = 1280x1920）を選ぶ
+				CGFloat maxPixelW = screenBounds.size.width * scaleFactor;
+				CGFloat maxPixelH = screenBounds.size.height * scaleFactor;
 
-			CGFloat targetPtW = (newtonScreenWidth * scale) / scaleFactor;
-			CGFloat targetPtH = (newtonScreenHeight * scale) / scaleFactor;
+				int scale = 1;
+				for (int s = 4; s >= 2; s--) {
+					if (maxPixelW >= newtonScreenWidth * s
+						&& maxPixelH >= newtonScreenHeight * s) {
+						scale = s;
+						break;
+					}
+				}
 
-			r.size.width = MIN(r.size.width, targetPtW);
-			r.size.height = MIN(r.size.height, targetPtH);
+				CGFloat targetPtW = (newtonScreenWidth * scale) / scaleFactor;
+				CGFloat targetPtH = (newtonScreenHeight * scale) / scaleFactor;
 
-			// Center image on screen
-			r.origin.x += (screenBounds.size.width - r.size.width) / 2.0;
-			r.origin.y += (screenBounds.size.height - r.size.height) / 2.0;
+				r.size.width = MIN(r.size.width, targetPtW);
+				r.size.height = MIN(r.size.height, targetPtH);
+
+				// Center image on screen
+				r.origin.x += (screenBounds.size.width - r.size.width) / 2.0;
+				r.origin.y += (screenBounds.size.height - r.size.height) / 2.0;
+			}
 
 			screenImageRect = r;
 			screenImageRect.origin.x = floor(screenImageRect.origin.x);
