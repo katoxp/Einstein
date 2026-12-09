@@ -28,16 +28,17 @@ jobs:
 
       - name: Package into IPA
         run: |
-          APP_PATH=$(find "$PWD/build/Einstein.xcarchive" -name "iOSEinstein.app" -type d | head -n 1)
+          ROOT_DIR="$PWD"
+          APP_PATH=$(find "$ROOT_DIR/build/Einstein.xcarchive" -name "iOSEinstein.app" -type d | head -n 1)
           if [ -z "$APP_PATH" ]; then
             APP_PATH=$(find "$HOME/Library/Developer/Xcode/DerivedData" -path "*/Release-iphoneos/iOSEinstein.app" -type d | head -n 1)
           fi
           echo "Found app: $APP_PATH"
           test -n "$APP_PATH"
-          mkdir -p "$PWD/build/ipa_work/Payload"
-          cp -R "$APP_PATH" "$PWD/build/ipa_work/Payload/"
-          (cd "$PWD/build/ipa_work" && zip -r "$PWD/build/Einstein.ipa" Payload)
-          ls -lh "$PWD/build/Einstein.ipa"
+          mkdir -p "$ROOT_DIR/build/ipa_work/Payload"
+          cp -R "$APP_PATH" "$ROOT_DIR/build/ipa_work/Payload/"
+          (cd "$ROOT_DIR/build/ipa_work" && zip -r "$ROOT_DIR/build/Einstein.ipa" Payload)
+          ls -lh "$ROOT_DIR/build/Einstein.ipa"
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
