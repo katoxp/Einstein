@@ -13,32 +13,30 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check available schemes
-        run: |
-          xcodebuild -list -project _Build_/Xcode/Einstein.xcodeproj
-
       - name: Build unsigned iOS archive
         run: |
-          SCHEME=$(xcodebuild -list -project _Build_/Xcode/Einstein.xcodeproj | grep -i "iOS" | head -n 1 | xargs)
-          echo "Detected SCHEME: [$SCHEME]"
-          if [ -z "$SCHEME" ]; then
-            echo "No iOS scheme matched, falling back to first scheme"
-            SCHEME=$(xcodebuild -list -project _Build_/Xcode/Einstein.xcodeproj | awk '/Schemes:/{flag=1; next} flag && NF{print $1; exit}')
-          fi
-          echo "Using SCHEME: [$SCHEME]"
           xcodebuild archive \
             -project _Build_/Xcode/Einstein.xcodeproj \
-            -scheme "$SCHEME" \
+            -scheme iOSEinstein \
             -configuration Release \
             -sdk iphoneos \
-            -archivePath build/Einstein.xcarchive \
+            -archivePath "$PWD/build/Einstein.xcarchive" \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO
 
-      - name: Inspect build outputs
+      - name: Package into IPA
         run: |
-          echo "=== Files in build/ ==="
-          find build -maxdepth 6
-          echo "=== Any .app anywhere in workspace ==="
-          find . -maxdepth 6 -name "*.app"
+          APP_PATH=$(find "$PWD/build/Einstein.xcarchive" -name "*.app" -type d | head -n 1)
+          echo "Found app: $APP_PATH"
+          test -n "$APP_PATH"
+          mkdir -p "$PWD/build/ipa_work/Payload"
+          cp -R "$APP_PATH" "$PWD/build/ipa_work/Payload/"
+          (cd "$PWD/build/ipa_work" && zip -r "$PWD/build/Einstein.ipa" Payload)
+          ls -lh "$PWD/build/Einstein.ipa"
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Einstein-iOS-IPA
+          path: build/Einstein.ipa
