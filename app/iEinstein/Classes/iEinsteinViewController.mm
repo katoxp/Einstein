@@ -336,8 +336,8 @@ iEinsteinViewController ()
 		//newtonScreenWidth = (int) screenBounds.size.width / 2;
 		//newtonScreenHeight = (int) screenBounds.size.height / 2;
 		// 実験用: 160/320 倍数の 1280x2560（1:2）でテスト
-		newtonScreenWidth = 1280;
-		newtonScreenHeight = 2560;
+		newtonScreenWidth = 320;
+		newtonScreenHeight = 640;
 	} else
 	{
 		// MP 2x00 (320x480)
