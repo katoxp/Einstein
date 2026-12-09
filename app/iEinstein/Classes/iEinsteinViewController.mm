@@ -332,9 +332,12 @@ iEinsteinViewController ()
 	if (resolutionSetting == kScreenResolutionFitToScreen)
 	{
 		// Fit to Screen: as large as the device screen, drawable at minimum 2x scale
-		CGRect screenBounds = [[UIScreen mainScreen] bounds];
-		newtonScreenWidth = (int) screenBounds.size.width / 2;
-		newtonScreenHeight = (int) screenBounds.size.height / 2;
+		//CGRect screenBounds = [[UIScreen mainScreen] bounds];
+		//newtonScreenWidth = (int) screenBounds.size.width / 2;
+		//newtonScreenHeight = (int) screenBounds.size.height / 2;
+		// 実験用: 160/320 倍数の 1280x2560（1:2）でテスト
+		newtonScreenWidth = 1280;
+		newtonScreenHeight = 2560;
 	} else
 	{
 		// MP 2x00 (320x480)
