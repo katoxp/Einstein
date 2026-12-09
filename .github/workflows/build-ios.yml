@@ -34,8 +34,16 @@ jobs:
 
       - name: Package into IPA
         run: |
+          echo "=== Archive contents ==="
+          find build/Einstein.xcarchive -maxdepth 5 -name "*.app"
+          APP_PATH=$(find build/Einstein.xcarchive -name "*.app" | head -n 1)
+          if [ -z "$APP_PATH" ]; then
+            echo "No .app found in archive"
+            exit 1
+          fi
+          echo "Found app at: $APP_PATH"
           mkdir -p build/Payload
-          cp -R build/Einstein.xcarchive/Products/Applications/*.app build/Payload/
+          cp -R "$APP_PATH" build/Payload/Einstein.app
           cd build
           zip -r Einstein.ipa Payload
 
