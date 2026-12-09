@@ -335,7 +335,7 @@ iEinsteinViewController ()
 		//CGRect screenBounds = [[UIScreen mainScreen] bounds];
 		//newtonScreenWidth = (int) screenBounds.size.width / 2;
 		//newtonScreenHeight = (int) screenBounds.size.height / 2;
-		// 実験用: 160/320 倍数の 1280x2560（1:2）でテスト
+		// 実験用: 320x640（1:2）でテスト
 		newtonScreenWidth = 320;
 		newtonScreenHeight = 640;
 	} else
